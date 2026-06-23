@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Times New Roman', Times, serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background-image: url(https://imagine.gsfc.nasa.gov/hst_bday/images/july-6-2019-planetary-nebula-ngc-5189.jpg);
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+color:white;
+}
+
+.container{
+background-color: rgba(255, 255, 255, 0.3);
+border-style: inset;
+border-radius: 20px;
+text-align:center;
+padding:20px;
+max-width:700px;
+z-index:10;
+}
+
+h1{
+font-size:3rem;
+color: #fd0457;
+margin-bottom:20px;
+animation:glow 2s infinite alternate;
+}
+
+p{
+font-size:1.2rem;
+color: #04f5fd;
+line-height:1.8;
+}
+
+button{
+padding:15px 35px;
+margin:10px;
+border:none;
+border-radius:50px;
+font-size:1rem;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+.openBtn{
+background:rgb(214, 204, 204);
+border: groove 2px black;
+color:#ff4081;
+}
+
+.yesBtn{
+background:#00c853;
+color:white;
+display:none;
+}
+
+.noBtn{
+background:#ff1744;
+color:white;
+display:none;
+position:relative;
+}
+
+#proposal{
+display:none;
+animation:fadeIn 1.5s;
+}
+
+#success{
+display:none;
+font-size:2rem;
+margin-top:20px;
+animation:fadeIn 1s;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #fff;
+}
+to{
+text-shadow:0 0 30px #fff,0 0 60px pink;
+}
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:scale(.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:2rem;
+}
+
+p{
+font-size:1rem;
+}
+
+button{
+padding:12px 25px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="welcome">
+
+<h1>❤️ Hey... ❤️</h1>
+
+<p>
+I made something special just for you...
+</p>
+
+<br>
+
+<button class="openBtn" onclick="openProposal()">
+Click To See 💌
+</button>
+
+</div>
+
+<div id="proposal">
+
+<h1>🌹 Will You Be Mine? 🌹</h1>
+
+<p>
+From the moment we met, my world became brighter.
+Every smile of yours makes my day better.
+You are special, amazing and unforgettable.
+Today I just want to ask...
+❤️ Will You Be My GirlFriend...? ❤️
+</p>
+
+<br><br>
+
+<button id="yesBtn" class="yesBtn" onclick="acceptLove()">
+YES ❤️
+</button>
+
+<button id="noBtn" class="noBtn">
+NO 😢
+</button>
+
+<div id="success">
+🎉 YAYYY!!! ❤️<br>
+You Just Made Me The Happiest Person Alive! 🌹
+</div>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="https://www.image2url.com/r2/default/audio/1782146554884-d27bc151-bdb7-42a2-9d58-a9595f1b2b3b.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+// Chrome Check
+window.onload = function(){
+
+const ua = navigator.userAgent;
+
+const isChrome =
+/Chrome/.test(ua) &&
+!/Edg/.test(ua) &&
+!/OPR/.test(ua);
+
+if(!isChrome){
+
+document.body.innerHTML = `
+<div style="
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+">
+<div>
+<h1>⚠ Please Open In Google Chrome</h1>
+<p>This page is designed for Chrome.</p>
+</div>
+</div>`;
+}
+};
+
+// Open Proposal
+function openProposal(){
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("proposal").style.display="block";
+
+document.getElementById("yesBtn").style.display="inline-block";
+document.getElementById("noBtn").style.display="inline-block";
+
+document.getElementById("music").play();
+}
+
+// Yes Button
+function acceptLove(){
+
+document.getElementById("success").style.display="block";
+
+for(let i=0;i<60;i++){
+createHeart();
+}
+
+const phone="919875569553";
+
+const message=encodeURIComponent(
+`I Love You!!!
+
+Date: ${new Date().toLocaleString()}`
+);
+
+setTimeout(()=>{
+
+window.open(
+`https://wa.me/${phone}?text=${message}`,
+"_blank"
+);
+
+},1500);
+
+}
+
+// No Button Escape
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-100);
+
+noBtn.style.position="absolute";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+});
+
+// Floating Hearts
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+heart.style.animationDuration=(Math.random()*5+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+</body>
+</html>
